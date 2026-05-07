@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:#050005;
+font-family:Georgia;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+#container{
+text-align:center;
+position:relative;
+z-index:10;
+}
+
+button{
+padding:20px 60px;
+font-size:28px;
+border:none;
+border-radius:40px;
+background:#ff003c;
+color:white;
+cursor:pointer;
+box-shadow:0 0 40px #ff003c;
+}
+
+#heart{
+display:none;
+font-size:250px;
+animation:pulse 1.2s infinite;
+filter:drop-shadow(0 0 60px red);
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.25);}
+100%{transform:scale(1);}
+}
+
+#letter{
+display:none;
+width:700px;
+padding:50px;
+background:rgba(255,245,245,0.97);
+color:#4b0020;
+border-radius:25px;
+box-shadow:0 0 100px rgba(255,0,80,0.8);
+font-size:26px;
+line-height:1.8;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(.7);}
+to{opacity:1; transform:scale(1);}
+}
+
+.flash{
+animation:flash 1s forwards;
+}
+
+@keyframes flash{
+0%{background:#ff0000;}
+100%{background:#050005;}
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+<h1>A Special Surprise ❤️</h1>
+<button onclick="startLove()">OPEN</button>
+
+<div id="heart">❤️</div>
+
+<div id="letter">
+<h2>मेरी जान ❤️</h2>
+<p>
+तुम सिर्फ मेरी मुस्कान नहीं,<br>
+मेरी हर दुआ की वजह हो।<br><br>
+
+तुम्हारे साथ हर पल ऐसा लगता है<br>
+जैसे दुनिया और भी खूबसूरत हो गई हो।<br><br>
+
+I Love You Forever ✨
+</p>
+</div>
+</div>
+
+<script>
+function startLove(){
+document.querySelector("button").style.display="none";
+document.querySelector("h1").style.display="none";
+
+let heart=document.getElementById("heart");
+heart.style.display="block";
+
+setTimeout(()=>{
+document.body.classList.add("flash");
+heart.style.display="none";
+document.getElementById("letter").style.display="block";
+},3000);
+}
+</script>
+
+</body>
+</html>
